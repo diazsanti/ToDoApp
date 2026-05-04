@@ -1,21 +1,22 @@
 import React from 'react';
 
 function ItemTarea({ datos, alAlternar, alEliminar }) {
- 
-  const estiloTexto = {
-    textDecoration: datos.completada ? 'line-through' : 'none'
-  };
-
   return (
-    <li style={{ margin: '10px 0' }}>
-      <span style={estiloTexto}>{datos.texto}</span>
+    <li className="todo-item">
+      <div className="todo-item-left">
+        <input 
+          type="checkbox" 
+          className="todo-checkbox"
+          checked={datos.completada} 
+          onChange={() => alAlternar(datos.id)}
+        />
+        <span className={`todo-text ${datos.completada ? 'completed' : ''}`}>
+          {datos.texto}
+        </span>
+      </div>
       
-      <button onClick={() => alAlternar(datos.id)}>
-        {datos.completada ? 'Desmarcar' : 'Completar'}
-      </button>
-
-      <button onClick={() => alEliminar(datos.id)} style={{ color: 'red' }}>
-        Eliminar
+      <button className="delete-btn" onClick={() => alEliminar(datos.id)}>
+        ✕
       </button>
     </li>
   );

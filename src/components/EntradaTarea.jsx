@@ -12,14 +12,15 @@ function EntradaTarea({ alAgregar }) {
   };
 
   return (
-    <form onSubmit={enviarFormulario}>
+    <form onSubmit={enviarFormulario} className="todo-form">
       <input 
+        className="todo-input"
         type="text" 
         value={valorInput} 
         onChange={(e) => setValorInput(e.target.value)} 
         placeholder="¿Qué hay que hacer?"
       />
-      <button type="submit">Agregar</button>
+      <button type="submit" className="add-btn">Agregar</button>
     </form>
   );
 }
